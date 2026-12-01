@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rifa Navideña • Cojín de Lechona Familiar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="min-h-screen w-full overflow-x-clip bg-[var(--bg)] text-[var(--ink)]">
+    <!-- Encabezado festivo -->
+    <header class="relative overflow-x-clip bg-[var(--green)] text-white">
+      <div id="snow-field" class="snow-field" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-6xl px-4 pb-7 pt-5 sm:px-6 sm:pt-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#ffd968]">
+          <span class="inline-flex items-center gap-1.5">
+            ✨ Sorteo navideño • 100 números
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            ❄️ Solo elige tu número
+          </span>
+        </div>
+
+        <div class="mt-5 overflow-hidden rounded-[22px] border-2 border-[#f6d06a] bg-[var(--red)] shadow-[0_10px_0_#8f1720]">
+          <div class="flex flex-col items-center gap-2 px-4 py-4 text-center sm:flex-row sm:justify-center sm:gap-4 sm:px-6 sm:py-3">
+            <span class="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.18em] text-[var(--red-dark)]">
+              📅 Sorteo
+            </span>
+            <p class="font-display text-[clamp(2.3rem,9vw,4.4rem)] leading-[0.85] text-white">
+              31 DE DICIEMBRE
+            </p>
+            <span class="rounded-full bg-[#ffd968] px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.16em] text-[#4a2100]">
+              Con la Lotería de Santander
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-5 grid items-center gap-6 lg:grid-cols-[1.25fr_.75fr]">
+          <div>
+            <p class="font-display text-[clamp(2.8rem,9vw,5.2rem)] leading-[0.82] text-white drop-shadow-[0_5px_0_#8f1720]">
+              Rifa<br />Navideña
+            </p>
+            <p class="mt-4 max-w-xl text-base font-bold leading-relaxed text-[#fff2c8] sm:text-lg">
+              Un solo premio, bien familiar. Elige tu número de la suerte, apártalo para pausarlo mientras pagas y envía tu comprobante por WhatsApp.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="rounded-full bg-[var(--red)] px-3 py-2 text-xs font-black uppercase tracking-wider shadow-lg">100 números</span>
+              <span class="rounded-full bg-white px-3 py-2 text-xs font-black uppercase tracking-wider text-[var(--red-dark)]">Del 01 al 00</span>
+              <span class="rounded-full border border-[#f6d06a] px-3 py-2 text-xs font-black uppercase tracking-wider text-[#ffd968]">Reserva en pausa 30 min</span>
+              <span class="rounded-full bg-[#ffd968] px-3 py-2 text-xs font-black uppercase tracking-wider text-[#4a2100]">31 de diciembre • Lotería de Santander</span>
+            </div>
+          </div>
+
+          <section aria-label="Premio principal" class="gold-border floaty relative overflow-hidden rounded-[28px] bg-[#fff8e6] p-5 text-center text-[var(--ink)] sm:p-6">
+            <div class="absolute inset-x-0 top-0 h-2 bg-[var(--red)]"></div>
+            <div class="mx-auto -mt-1 flex h-16 w-16 items-center justify-center rounded-full bg-[var(--red)] text-3xl text-white shadow-lg">
+              🎁
+            </div>
+            <p class="mt-3 text-[11px] font-black uppercase tracking-[0.22em] text-[var(--red)]">El premio</p>
+            <h1 class="font-display mt-1 text-[clamp(2.2rem,7vw,3.2rem)] leading-[0.9] text-[var(--green)]">
+              Cojín de<br />Lechona Familiar
+            </h1>
+            <div class="mt-4 rounded-2xl bg-[var(--red)] px-4 py-3 text-white">
+              <p class="text-[11px] font-black uppercase tracking-[0.18em] text-[#ffd968]">Sorteo</p>
+              <p class="font-display text-3xl leading-none">31 de diciembre</p>
+              <p class="mt-1 text-xs font-bold">Con la Lotería de Santander</p>
+            </div>
+            <div class="mx-auto mt-3 flex max-w-[260px] items-center justify-center gap-2 rounded-2xl bg-[var(--green)] px-4 py-3 text-white">
+              <span class="text-xs font-bold uppercase tracking-wider opacity-80">Valor por número</span>
+              <strong class="text-2xl font-black text-[#ffd968]">$15.000</strong>
+            </div>
+            <p class="mt-3 text-xs font-bold text-[var(--muted)]">
+              El sorteo se realiza con los 100 números.<br />El ganador se anuncia por WhatsApp.
+            </p>
+          </section>
+        </div>
+      </div>
+      <div class="relative h-3 bg-[var(--gold)]"></div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+      <!-- Banner de aviso de modo demo (si APPS_SCRIPT_URL está vacío) -->
+      <div id="demo-banner" class="mb-4 hidden rounded-2xl border-2 border-amber-500 bg-amber-100 px-4 py-3 text-sm font-bold text-amber-950">
+        ⚠️ <strong>Modo prueba local:</strong> todavía no configuraste <code>APPS_SCRIPT_URL</code> en <code>config.js</code>. Los datos se guardan solo en este navegador hasta que pegues la URL de tu Google Apps Script.
+      </div>
+
+      <!-- Explicación del bloqueo temporal -->
+      <section aria-label="Cómo se aparta un número" class="overflow-hidden rounded-[24px] border-2 border-[#e4c97d] bg-[#fff1bd] px-5 py-4 shadow-md sm:px-6">
+        <p class="flex items-start gap-2 text-sm font-extrabold leading-relaxed text-[var(--green)] sm:text-base">
+          <span class="shrink-0">🛡️</span>
+          <span>Al confirmar tu selección, los números quedan <strong>en pausa por 30 minutos</strong> para que nadie más pueda elegirlos mientras transfieres por Nequi o Llave y envías el comprobante por WhatsApp.</span>
+        </p>
+        <p class="mt-2 flex items-start gap-2 text-sm font-bold leading-relaxed text-[var(--muted)]">
+          <span class="shrink-0">🔒</span>
+          <span>Cuando el organizador confirma el pago, el número pasa a <strong>vendido</strong> de forma definitiva. Si pasa el tiempo límite sin pago, el número vuelve a quedar disponible.</span>
+        </p>
+      </section>
+
+      <div class="mt-5 grid items-start gap-5 lg:grid-cols-[1fr_360px]">
+        <!-- Grilla de números -->
+        <section aria-label="Elige tu número" class="order-2 overflow-hidden rounded-[28px] bg-[var(--surface)] shadow-xl lg:order-1">
+          <div class="flex flex-wrap items-end justify-between gap-3 border-b-2 border-dashed border-[#e4c97d] px-4 py-4 sm:px-6">
+            <div>
+              <p class="flex items-center gap-2 text-xs font-black uppercase tracking-[0.18em] text-[var(--red)]">
+                🏆 Elige tu número
+              </p>
+              <h2 class="font-display mt-1 text-3xl leading-none text-[var(--green)] sm:text-4xl">
+                Tu número de la suerte
+              </h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="sync-status" class="text-xs font-bold text-[var(--muted)]">Sincronizando…</span>
+              <button
+                id="btn-refresh"
+                type="button"
+                class="rounded-xl border-2 border-[#e7d6a0] bg-white px-3 py-1.5 text-xs font-black text-[var(--green)] transition hover:border-[var(--gold)]"
+              >
+                ↻ Actualizar
+              </button>
+            </div>
+          </div>
+
+          <!-- Leyenda de estados -->
+          <div class="flex flex-wrap items-center gap-3 border-b border-[#e7d6a0] bg-[#fffdf5] px-4 py-3 text-xs font-extrabold sm:px-6">
+            <span class="inline-flex items-center gap-1.5 text-[var(--green)]">
+              <span class="h-3.5 w-3.5 rounded border-2 border-[#e7d6a0] bg-white"></span> Disponible
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-[var(--red)]">
+              <span class="h-3.5 w-3.5 rounded border-2 border-[var(--red)] bg-[var(--red)]"></span> Tu selección
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-amber-800">
+              <span class="h-3.5 w-3.5 rounded border-2 border-amber-600 bg-amber-100"></span> En pausa (pagando)
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-sky-800">
+              <span class="h-3.5 w-3.5 rounded border-2 border-sky-600 bg-sky-100"></span> Tu reserva en pausa
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-[#6a726a]">
+              <span class="h-3.5 w-3.5 rounded border-2 border-[#b9beb9] bg-[#d9ddd9]"></span> Vendido
+            </span>
+          </div>
+
+          <!-- Mensajes de carga / error -->
+          <div id="grid-alert" class="hidden mx-4 mt-4 rounded-xl bg-[#ffe4e4] px-3 py-3 text-sm font-bold text-[var(--red-dark)] sm:mx-6" role="alert"></div>
+
+          <!-- 100 botones -->
+          <div id="numbers-grid" class="grid grid-cols-5 gap-2 p-4 sm:grid-cols-8 sm:gap-2.5 sm:p-5 lg:grid-cols-10" aria-label="Números del 01 al 00"></div>
+
+          <!-- Barra de conteo -->
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-[#fff1bd] px-4 py-3 text-sm font-extrabold text-[var(--green)] sm:px-6">
+            <span><span id="count-selected" class="text-2xl text-[var(--red)]">0</span> seleccionados</span>
+            <span><span id="count-paused" class="text-2xl text-amber-700">0</span> en pausa</span>
+            <span><span id="count-sold" class="text-2xl text-[#6a726a]">0</span> vendidos</span>
+            <span><span id="count-available" class="text-2xl text-[var(--green)]">100</span> disponibles</span>
+          </div>
+        </section>
+
+        <!-- Barra lateral: Apartar y Pagar -->
+        <aside aria-label="Tu selección y pago" class="order-1 overflow-hidden rounded-[28px] bg-[var(--red)] text-white shadow-xl lg:order-2 lg:sticky lg:top-6">
+          <div class="border-b border-white/20 px-5 py-4">
+            <p class="text-xs font-black uppercase tracking-[0.2em] text-[#ffd968]">Tu selección</p>
+            <h2 class="font-display mt-1 text-3xl leading-none">Aparta y paga</h2>
+          </div>
+
+          <!-- Vista 1: Selección de números y datos para apartar -->
+          <div id="checkout-panel" class="px-5 py-4">
+            <div class="flex items-baseline justify-between gap-3">
+              <span class="text-sm font-bold text-white/85">Números elegidos</span>
+              <strong id="aside-selected-count" class="text-3xl font-black">0</strong>
+            </div>
+
+            <div id="selected-chips" class="mt-3 min-h-[70px] rounded-2xl bg-black/20 p-3" aria-live="polite">
+              <p class="text-sm font-semibold leading-relaxed text-white/85">
+                Aún no has elegido ningún número. Toca los números blancos en la grilla.
+              </p>
+            </div>
+
+            <div class="mt-4 flex items-end justify-between border-t border-dashed border-white/30 pt-4">
+              <span class="text-sm font-bold">Total a pagar</span>
+              <strong id="aside-total" class="text-[clamp(1.7rem,6vw,2.3rem)] leading-none text-[#ffd968]">$ 0</strong>
+            </div>
+            <p id="aside-rate" class="mt-1 text-right text-xs font-bold text-white/75">0 × $15.000 COP</p>
+
+            <form id="reserve-form" class="mt-4 space-y-3" novalidate>
+              <div>
+                <label for="buyer-name" class="block text-xs font-extrabold uppercase tracking-wider text-[#ffd968]">
+                  Tu nombre
+                </label>
+                <input
+                  id="buyer-name"
+                  type="text"
+                  maxlength="60"
+                  placeholder="Ej: Laura Gómez"
+                  required
+                  class="mt-1 w-full rounded-xl border border-white/25 bg-white px-3 py-2.5 text-sm font-bold text-[var(--ink)] placeholder:text-gray-400"
+                />
+              </div>
+
+              <div>
+                <label for="buyer-phone" class="block text-xs font-extrabold uppercase tracking-wider text-[#ffd968]">
+                  Tu WhatsApp o celular
+                </label>
+                <input
+                  id="buyer-phone"
+                  type="tel"
+                  maxlength="20"
+                  placeholder="Ej: 300 123 4567"
+                  required
+                  class="mt-1 w-full rounded-xl border border-white/25 bg-white px-3 py-2.5 text-sm font-bold text-[var(--ink)] placeholder:text-gray-400"
+                />
+              </div>
+
+              <p id="reserve-error" class="hidden rounded-xl bg-black/30 px-3 py-2 text-xs font-bold text-[#ffd968]" role="alert"></p>
+
+              <button
+                id="btn-reserve"
+                type="submit"
+                class="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#ffd968] px-4 py-3 text-center text-base font-black text-[#4a2100] shadow-[0_5px_0_#b78610] transition hover:brightness-105 active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                ⏸️ Apartar números (30 min)
+              </button>
+
+              <button
+                id="btn-clear"
+                type="button"
+                class="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-2xl border border-white/35 px-4 py-2 text-sm font-extrabold text-white transition hover:bg-white/10"
+              >
+                🧹 Limpiar selección
+              </button>
+            </form>
+          </div>
+
+          <!-- Vista 2: Reserva activa en pausa -->
+          <div id="active-reservation-panel" class="hidden px-5 py-4">
+            <div class="rounded-2xl border-2 border-[#ffd968] bg-black/25 p-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-[#ffd968] px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-[#4a2100]">
+                  Reserva en pausa
+                </span>
+                <strong id="res-code" class="text-sm font-black tracking-wider text-[#ffd968]">NAV-0000</strong>
+              </div>
+
+              <p class="mt-2 text-sm font-bold text-white">
+                Tus números están bloqueados para nadie más mientras realizas el pago:
+              </p>
+
+              <div id="res-numbers" class="mt-2 flex flex-wrap gap-1.5"></div>
+
+              <div class="mt-3 flex items-baseline justify-between border-t border-white/20 pt-3">
+                <span class="text-xs font-bold text-white/80">Total a transferir</span>
+                <strong id="res-total" class="text-2xl font-black text-[#ffd968]">$ 0</strong>
+              </div>
+
+              <div class="mt-3 rounded-xl bg-white/10 px-3 py-2 text-center">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-white/75">Tiempo restante para pagar</p>
+                <p id="res-countdown" class="text-2xl font-black tracking-widest text-[#ffd968]">30:00</p>
+              </div>
+            </div>
+
+            <a
+              id="btn-whatsapp"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              class="mt-4 flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-[#22a95b] px-4 py-3 text-center text-base font-black text-white shadow-[0_5px_0_#136e39] transition hover:brightness-110 active:translate-y-0.5"
+            >
+              💬 Enviar comprobante por WhatsApp
+            </a>
+
+            <button
+              id="btn-copy-msg"
+              type="button"
+              class="mt-2.5 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-2xl bg-white px-4 py-2.5 text-sm font-black text-[var(--red-dark)] transition hover:bg-[#fff1bd]"
+            >
+              📋 Copiar mensaje de la rifa
+            </button>
+
+            <button
+              id="btn-cancel-own"
+              type="button"
+              class="mt-2 flex min-h-[42px] w-full items-center justify-center gap-2 rounded-2xl border border-white/35 px-4 py-2 text-xs font-extrabold text-white transition hover:bg-white/10"
+            >
+              Cancelar pausa y soltar números
+            </button>
+
+            <p id="copy-status" class="mt-2 min-h-[18px] text-center text-xs font-bold text-[#ffd968]" role="status"></p>
+
+            <label class="sr-only" for="mensaje-rifa">Mensaje de la rifa</label>
+            <textarea
+              id="mensaje-rifa"
+              readonly
+              rows="4"
+              class="mt-1 w-full resize-none rounded-xl border border-white/25 bg-white/10 p-3 text-xs leading-relaxed text-white [overflow-wrap:anywhere]"
+            ></textarea>
+          </div>
+
+          <!-- Datos Nequi / Llave -->
+          <div class="bg-[#fff8e6] px-5 py-4 text-[var(--ink)]">
+            <p class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[var(--green)]">
+              💳 Pago por Nequi o Llave
+            </p>
+            <div class="mt-2 flex items-center justify-between gap-2">
+              <p id="nequi-display" class="text-2xl font-black tracking-tight">314 344 5651</p>
+              <button
+                id="btn-copy-nequi"
+                type="button"
+                class="rounded-xl border border-[#e4c97d] bg-white px-3 py-1.5 text-xs font-black text-[var(--green)] hover:bg-[#fff1bd]"
+              >
+                Copiar
+              </button>
+            </div>
+            <p class="mt-1 text-xs font-bold text-[var(--muted)]">Mismo número para Nequi, Llave y WhatsApp.</p>
+            <a
+              id="nequi-wa-link"
+              href="https://wa.me/573143445651"
+              target="_blank"
+              rel="noopener"
+              class="mt-2 inline-block text-sm font-black text-[var(--green)] underline"
+            >
+              Abrir WhatsApp directo
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Cómo participar -->
+      <section aria-label="Cómo participar" class="mt-6 overflow-hidden rounded-[28px] bg-white shadow-xl">
+        <div class="px-5 py-5 sm:px-7">
+          <p class="flex flex-wrap items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-[var(--red)]">
+            📅 Sorteo: 31 de diciembre
+          </p>
+          <h2 class="font-display mt-1 text-4xl leading-none text-[var(--green)]">Cómo participar</h2>
+        </div>
+
+        <div class="mx-5 mb-5 rounded-2xl bg-[var(--green)] px-5 py-5 text-white sm:mx-7 sm:px-6">
+          <p class="text-xs font-black uppercase tracking-[0.2em] text-[#ffd968]">Método del sorteo • 31 de diciembre</p>
+          <h3 class="font-display mt-2 text-3xl leading-none">Con la Lotería de Santander</h3>
+          <p class="mt-3 text-sm font-semibold leading-relaxed text-white/90 sm:text-base">
+            Gana el número que coincida con las <strong class="text-[#ffd968]">2 últimas cifras del premio mayor</strong> de la Lotería de Santander del <strong class="text-[#ffd968]">31 de diciembre</strong>.
+          </p>
+          <p class="mt-2 text-sm font-semibold leading-relaxed text-white/90">
+            Ejemplo: si el premio mayor termina en <strong class="text-white">…47</strong>, gana el número <strong class="text-white">47</strong>. Si termina en <strong class="text-white">…00</strong>, gana el número <strong class="text-white">00</strong>.
+          </p>
+        </div>
+
+        <ol class="grid gap-0 sm:grid-cols-3">
+          <li class="relative border-b border-[#e7d6a0] px-5 py-5 sm:border-b-0 sm:border-r sm:px-7">
+            <span class="font-display text-5xl leading-none text-[var(--gold)]">1</span>
+            <h3 class="mt-2 text-lg font-black text-[var(--green)]">Elige y pausa</h3>
+            <p class="mt-1 text-sm font-semibold leading-relaxed text-[var(--muted)]">
+              Toca uno o varios números disponibles, escribe tu nombre y WhatsApp y pulsa <strong>Apartar</strong>. Quedarán en pausa 30 minutos solo para ti.
+            </p>
+          </li>
+          <li class="relative border-b border-[#e7d6a0] px-5 py-5 sm:border-b-0 sm:border-r sm:px-7">
+            <span class="font-display text-5xl leading-none text-[var(--gold)]">2</span>
+            <h3 class="mt-2 text-lg font-black text-[var(--green)]">Paga por Nequi o Llave</h3>
+            <p class="mt-1 text-sm font-semibold leading-relaxed text-[var(--muted)]">
+              Transfiere $15.000 COP por cada número al <strong>314 344 5651</strong>.
+            </p>
+          </li>
+          <li class="relative px-5 py-5 sm:px-7">
+            <span class="font-display text-5xl leading-none text-[var(--gold)]">3</span>
+            <h3 class="mt-2 text-lg font-black text-[var(--green)]">Envía el comprobante</h3>
+            <p class="mt-1 text-sm font-semibold leading-relaxed text-[var(--muted)]">
+              Usa el botón de WhatsApp con tu código de reserva. El organizador confirma el pago y bloquea tu número definitivamente.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Footer -->
+      <footer class="mt-6 rounded-[28px] border border-white/15 bg-[var(--green-2)]/20 px-5 py-5 text-center text-white sm:px-7">
+        <p class="font-display text-2xl text-[#ffd968]">¡Que la suerte te acompañe esta Navidad!</p>
+        <p class="mx-auto mt-2 max-w-2xl text-sm font-semibold leading-relaxed text-white/85">
+          Sorteo: <strong>31 de diciembre</strong>, con la Lotería de Santander. El ganador se anuncia por WhatsApp.
+        </p>
+        <p class="mt-3 text-sm font-extrabold">
+          WhatsApp / Nequi / Llave:
+          <a href="https://wa.me/573143445651" target="_blank" rel="noopener" class="text-[#ffd968] underline">314 344 5651</a>
+        </p>
+        <div class="mt-4">
+          <button
+            id="btn-open-admin"
+            type="button"
+            class="rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-xs font-extrabold text-white/85 transition hover:bg-white/20"
+          >
+            🔐 Acceso organizador
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal Organizador -->
+  <div id="admin-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="modal-card p-5 sm:p-6">
+      <div class="flex items-center justify-between gap-3 border-b border-[#e4c97d] pb-4">
+        <div>
+          <p class="text-xs font-black uppercase tracking-wider text-[var(--red)]">Solo organizador</p>
+          <h2 id="admin-modal-title" class="font-display text-3xl leading-none text-[var(--green)]">
+            Confirmación de pagos
+          </h2>
+        </div>
+        <button
+          id="btn-close-admin"
+          type="button"
+          class="rounded-xl border border-[#e4c97d] bg-white px-3 py-1.5 text-sm font-black text-[var(--ink)] hover:bg-[#fff1bd]"
+        >
+          Cerrar ✕
+        </button>
+      </div>
+
+      <!-- Login por PIN -->
+      <form id="admin-login-form" class="mt-5 space-y-3">
+        <p class="text-sm font-bold text-[var(--muted)]">
+          Ingresa el PIN configurado en Google Apps Script para confirmar pagos o liberar números.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <input
+            id="admin-pin-input"
+            type="password"
+            placeholder="PIN de organizador"
+            required
+            class="min-w-[180px] flex-1 rounded-xl border-2 border-[#e4c97d] bg-white px-3 py-2.5 text-sm font-black"
+          />
+          <button
+            type="submit"
+            class="rounded-xl bg-[var(--green)] px-5 py-2.5 text-sm font-black text-white hover:brightness-110"
+          >
+            Entrar
+          </button>
+        </div>
+        <p id="admin-login-error" class="hidden text-sm font-bold text-[var(--red)]"></p>
+      </form>
+
+      <!-- Dashboard autenticado -->
+      <div id="admin-dashboard" class="mt-5 hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p id="admin-feedback" class="text-sm font-bold text-[var(--green)]"></p>
+          <div class="flex gap-2">
+            <button
+              id="btn-admin-refresh"
+              type="button"
+              class="rounded-xl border border-[#e4c97d] bg-white px-3 py-1.5 text-xs font-black text-[var(--green)]"
+            >
+              ↻ Recargar lista
+            </button>
+            <button
+              id="btn-admin-logout"
+              type="button"
+              class="rounded-xl border border-[#e4c97d] bg-white px-3 py-1.5 text-xs font-black text-[var(--red)]"
+            >
+              Salir
+            </button>
+          </div>
+        </div>
+
+        <!-- En pausa -->
+        <div>
+          <h3 class="text-base font-black text-amber-800">⏸️ Números en pausa (pendientes de pago)</h3>
+          <div id="admin-paused-list" class="mt-2 space-y-2"></div>
+        </div>
+
+        <!-- Marcar vendido manual -->
+        <div class="rounded-2xl border border-[#e4c97d] bg-white p-4">
+          <h3 class="text-base font-black text-[var(--green)]">✅ Marcar número vendido manualmente</h3>
+          <form id="admin-manual-form" class="mt-3 grid gap-2 sm:grid-cols-4">
+            <select id="admin-manual-number" class="rounded-xl border-2 border-[#e4c97d] bg-white px-3 py-2 text-sm font-black"></select>
+            <input id="admin-manual-name" type="text" placeholder="Nombre (opcional)" class="rounded-xl border-2 border-[#e4c97d] bg-white px-3 py-2 text-sm font-bold" />
+            <input id="admin-manual-phone" type="text" placeholder="WhatsApp (opcional)" class="rounded-xl border-2 border-[#e4c97d] bg-white px-3 py-2 text-sm font-bold" />
+            <button type="submit" class="rounded-xl bg-[var(--red)] px-4 py-2 text-sm font-black text-white shadow-[0_3px_0_var(--red-dark)]">
+              Marcar vendido
+            </button>
+          </form>
+        </div>
+
+        <!-- Vendidos -->
+        <div>
+          <h3 class="text-base font-black text-[var(--green)]">🔒 Números vendidos confirmados</h3>
+          <div id="admin-sold-list" class="mt-2 space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

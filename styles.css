@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --bg: #071f16;
+  --bg-2: #0b2e1e;
+  --surface: #fff8e6;
+  --surface-2: #ffefc8;
+  --ink: #17251d;
+  --muted: #5f6d63;
+  --gold: #e3aa2e;
+  --gold-2: #f6d06a;
+  --red: #c1272d;
+  --red-dark: #8f1720;
+  --green: #123d2a;
+  --green-light: #1d5a3c;
+  --green-2: #1d5a3c;
+  --line: #e4c97d;
+  --amber-bg: #fef3c7;
+  --amber-border: #d97706;
+  --amber-ink: #78350f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Nunito", ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: "Mountains of Christmas", "Nunito", cursive;
+}
+
+.snow-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+  animation: snowfall linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -20px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(24px, 720px, 0) rotate(180deg);
+    opacity: 0.35;
+  }
+}
+
+@keyframes floaty {
+  0%, 100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+.floaty {
+  animation: floaty 4.2s ease-in-out infinite;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.92);
+  }
+  60% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.pop {
+  animation: pop 0.18s ease-out;
+}
+
+.number-btn {
+  transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.number-btn:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+.number-btn:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.number-btn:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--red);
+}
+
+.gold-border {
+  box-shadow: inset 0 0 0 2px var(--gold), 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.number-btn--available {
+  border-color: #e7d6a0;
+  background-color: #ffffff;
+  color: var(--green);
+}
+
+.number-btn--available:hover {
+  border-color: var(--gold);
+}
+
+.number-btn--selected {
+  border-color: var(--red);
+  background-color: var(--red);
+  color: #ffffff;
+  box-shadow: 0 5px 0 var(--red-dark);
+}
+
+.number-btn--paused {
+  cursor: not-allowed;
+  border-color: var(--amber-border);
+  background-color: var(--amber-bg);
+  color: var(--amber-ink);
+}
+
+.number-btn--mine {
+  cursor: not-allowed;
+  border-color: #0284c7;
+  background-color: #e0f2fe;
+  color: #075985;
+}
+
+.number-btn--sold {
+  cursor: not-allowed;
+  border-color: #b9beb9;
+  background-color: #d9ddd9;
+  color: #6a726a;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 23, 15, 0.78);
+  padding: 1rem;
+  backdrop-filter: blur(4px);
+}
+
+.modal-card {
+  max-height: 90vh;
+  width: 100%;
+  max-width: 760px;
+  overflow-y: auto;
+  border-radius: 28px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
