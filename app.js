@@ -24,6 +24,7 @@
   const DEMO_STORAGE_KEY = "rifa_demo_records_v1";
   const ACTIVE_RES_STORAGE_KEY = "rifa_active_reservation_v1";
   const ADMIN_PIN_SESSION_KEY = "rifa_admin_pin_session_v1";
+  const TUTORIAL_SEEN_KEY = "rifa_tutorial_seen_v1";
   const DEMO_ADMIN_PIN = "2026";
 
   const state = {
@@ -889,6 +890,11 @@
 
   function closeTutorialModal() {
     el.tutorialModal.classList.add("hidden");
+    try {
+      localStorage.setItem(TUTORIAL_SEEN_KEY, "1");
+    } catch {
+      // Ignorar si el navegador bloquea localStorage
+    }
   }
 
   el.btnOpenTutorial.addEventListener("click", openTutorialModal);
@@ -1021,9 +1027,20 @@
       el.resCountdown.textContent = formatRemainingMMSS(state.activeReservation.expiresAt);
     }, 1000);
 
-    // Permitir abrir directo con ?admin=1
-    if (new URLSearchParams(window.location.search).get("admin") === "1") {
+    // Permitir abrir directo con ?admin=1 o mostrar tutorial en la primera visita
+    const isAdminUrl = new URLSearchParams(window.location.search).get("admin") === "1";
+    if (isAdminUrl) {
       openAdminModal();
+    } else {
+      let seenTutorial = false;
+      try {
+        seenTutorial = localStorage.getItem(TUTORIAL_SEEN_KEY) === "1";
+      } catch {
+        seenTutorial = false;
+      }
+      if (!seenTutorial) {
+        openTutorialModal();
+      }
     }
   }
 
