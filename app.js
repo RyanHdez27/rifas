@@ -77,6 +77,11 @@
     btnCopyNequi: document.getElementById("btn-copy-nequi"),
     nequiWaLink: document.getElementById("nequi-wa-link"),
 
+    btnOpenTutorial: document.getElementById("btn-open-tutorial"),
+    tutorialModal: document.getElementById("tutorial-modal"),
+    btnCloseTutorial: document.getElementById("btn-close-tutorial"),
+    btnTutorialOk: document.getElementById("btn-tutorial-ok"),
+
     btnOpenAdmin: document.getElementById("btn-open-admin"),
     adminModal: document.getElementById("admin-modal"),
     btnCloseAdmin: document.getElementById("btn-close-admin"),
@@ -877,6 +882,28 @@
         .join("")}</div>`;
     }
   }
+
+  function openTutorialModal() {
+    el.tutorialModal.classList.remove("hidden");
+  }
+
+  function closeTutorialModal() {
+    el.tutorialModal.classList.add("hidden");
+  }
+
+  el.btnOpenTutorial.addEventListener("click", openTutorialModal);
+  el.btnCloseTutorial.addEventListener("click", closeTutorialModal);
+  el.btnTutorialOk.addEventListener("click", closeTutorialModal);
+  el.tutorialModal.addEventListener("click", (ev) => {
+    if (ev.target === el.tutorialModal) closeTutorialModal();
+  });
+
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") {
+      closeTutorialModal();
+      closeAdminModal();
+    }
+  });
 
   el.btnOpenAdmin.addEventListener("click", openAdminModal);
   el.btnCloseAdmin.addEventListener("click", closeAdminModal);
